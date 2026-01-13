@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eastern Green Belt Initiative | Reforestation & Community Development</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #2d5a27;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #8bc34a;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: #8bc34a;
+            border-bottom: 2px solid #8bc34a;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(45, 90, 39, 0.85), rgba(45, 90, 39, 0.9)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 1rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #8bc34a;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #7cb342;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2d5a27;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #8bc34a;
+        }
+
+        /* About */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2d5a27;
+        }
+
+        /* Pillars */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .pillar-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pillar-icon {
+            font-size: 3rem;
+            color: #2d5a27;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card h3 {
+            margin-bottom: 1rem;
+            color: #2d5a27;
+        }
+
+        /* ---------- Impact Gallery / Carousel Styles ---------- */
+        .gallery-section {
+            padding: 4rem 0;
+            background-color: #f9f9f9;
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2d5a27;
+        }
+        .gallery-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #8bc34a;
+        }
+
+        .carousel-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .carousel-slide {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 400%; /* 4 slides = 400% */
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 450px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            background: rgba(45, 90, 39, 0.85);
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Carousel Navigation Buttons */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #2d5a27;
+            border: none;
+            font-size: 1.5rem;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background-color 0.3s;
+        }
+        .carousel-btn:hover {
+            background-color: white;
+        }
+
+        .prev-btn { left: 20px; }
+        .next-btn { right: 20px; }
+
+        /* Carousel Indicators (Dots) */
+        .carousel-indicators {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        .indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin: 0 5px;
+            background-color: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .indicator.active {
+            background-color: #2d5a27;
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+
+        .member-img {
+            height: 200px;
+            background-color: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #2d5a27;
+        }
+
+        .team-member h4 {
+            margin: 1rem 0 0.5rem;
+            color: #2d5a27;
+        }
+
+        .team-member p {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            color: #2d5a27;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+            color: #8bc34a;
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1e3b1a;
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo .logo-icon {
+            font-size: 2rem;
+        }
+
+        .footer-links h4,
+        .footer-news h4 {
+            margin-bottom: 1rem;
+            color: #8bc34a;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #8bc34a;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #2d5a27;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #2d5a27;
+                padding: 1rem 0;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            nav ul li {
+                margin: 0;
+                text-align: center;
+                padding: 0.8rem 0;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Eastern Green Belt Initiative</h1>
+                    <p>Reforestation | Community | Sustainability</p>
+                </div>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#pillars">Pillars</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#donate" class="btn" style="padding: 8px 20px;">Donate</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Transforming Communities Through Green Action</h2>
+            <p>The Eastern Green Belt Initiative is a community-driven project aiming to plant 6 million trees, provide clean water, and build sustainable livelihoods through beekeeping and education in Eastern Kenya.</p>
+            <a href="#about" class="btn">Learn More</a>
+            <a href="#contact" class="btn" style="background-color: #2d5a27; margin-left: 10px;">Partner With Us</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About EGBI</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+                    <!-- Placeholder for an image; replace src with your image -->
+                    <div style="background-color: #e8f5e9; height: 100%; display: flex; align-items: center; justify-content: center; color: #2d5a27; font-size: 1.2rem;">
+                       <img src="images/Planting trees.webp">
+                        
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Our Vision & Mission</h3>
+                    <p>The Eastern Green Belt Initiative (EGBI) was founded to combat deforestation, water scarcity, and poverty through an integrated, community-owned model. We are verified by <strong>Karbon Assure</strong> and operate with full community endorsement.</p>
+                    <p>Our mission is to restore degraded hillsides, secure water through solar-powered boreholes, support vulnerable children's education, and establish 2 million beehives as a long-term economic engine for the community.</p>
+                    <p>We believe in synergy: trees create habitats for bees, bees generate income, income funds education, and educated youth protect the forest. It’s a self-sustaining cycle of regeneration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars Section -->
+    <section id="pillars" style="background-color: #f0f7ef;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Four Pillars</h2>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Reforestation</h3>
+                    <p>Planting 6 million indigenous trees to restore watersheds, prevent erosion, and sequester carbon, starting with community hills.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Water & Energy</h3>
+                    <p>Installing solar-powered boreholes for drip irrigation and gravity-fed clean water supply to ensure tree survival and community health.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education</h3>
+                    <p>Supporting the most vulnerable children with educational resources to build the next generation of environmental stewards.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">
+                        <i class="fas fa-honey-pot"></i>
+                    </div>
+                    <h3>Sustainable Economy</h3>
+                    <p>Establishing 2 million beehives to produce honey and wax, creating jobs and a permanent revenue stream for the community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="gallery-title">
+                <h2>Our Impact in Focus</h2>
+            </div>
+
+            <div class="carousel-container">
+                <!-- Carousel Slides -->
+                <div class="carousel-slide" id="carouselSlide">
+                    <div class="carousel-item">
+                        <!-- REPLACE THIS IMAGE SOURCE -->
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community Tree Planting">
+                        <div class="carousel-caption">
+                            <h3>Community Tree Planting Day</h3>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- REPLACE THIS IMAGE SOURCE -->
+                        <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Clean Water Project">
+                        <div class="carousel-caption">
+                            <h3>Solar-Powered Water Project Site</h3>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- REPLACE THIS IMAGE SOURCE -->
+                        <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Beekeeping Training">
+                        <div class="carousel-caption">
+                            <h3>Beekeeping & Livelihood Training</h3>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <!-- REPLACE THIS IMAGE SOURCE -->
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Youth Education">
+                        <div class="carousel-caption">
+                            <h3>Educating the Next Generation</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <button class="carousel-btn prev-btn" id="prevBtn">&#10094;</button>
+                <button class="carousel-btn next-btn" id="nextBtn">&#10095;</button>
+            </div>
+
+            <!-- Indicator Dots -->
+            <div class="carousel-indicators" id="carouselIndicators">
+                <!-- Dots are added by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Leadership Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Justus Mutua</h4>
+                    <p>Founder & President</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Joseph Matuu</h4>
+                    <p>Chairperson</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>James Kisilu</h4>
+                    <p>Vice Chairperson</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Assumpta Muia</h4>
+                    <p>Secretary General</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Alex Kioko</h4>
+                    <p>Finance Director</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4>Michael Muthini</h4>
+                    <p>Public Relations & Logistics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Donate Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <strong>Address:</strong><br>
+                            Kinanie Village, Mwala, Kenya
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <strong>Email:</strong><br>
+                            info@easterngreenbelt.org
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            +254 722 250 739
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div>
+                            <strong>Bank Details:</strong><br>
+                            KCB Bank, Masii Branch<br>
+                            A/C: Eastern Green Belt Initiative
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Subject" required>
+                        <textarea placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Eastern Green Belt Initiative</h3>
+                    <p>Community-led regeneration for a sustainable future.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#pillars">Our Pillars</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-news">
+                    <h4>Our Mission</h4>
+                    <p>To integrate reforestation, water security, education, and sustainable enterprise into a single, replicable model for community resilience.</p>
+                    <p><strong>Verified by Karbon Assure</strong></p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Eastern Green Belt Initiative. All Rights Reserved.</p>
+                <p>Designed with <i class="fas fa-heart" style="color:#8bc34a;"></i> for the community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu, Form, & Carousel -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Form Submission (basic)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Smooth Scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+       // ===== Impact Gallery Continuous Scroller Functionality =====
+let currentScrollIndex = 0;
+let isPaused = false;
+let savedScrollIndex = 0;
+const scrollSpeed = 40; // Pixels per frame (lower = smoother, slower)
+
+function initScroller() {
+    const slideContainer = document.getElementById('carouselSlide');
+    const slides = document.querySelectorAll('.carousel-item');
+    
+    // Remove any existing dots/indicators from the old carousel
+    const indicatorsContainer = document.getElementById('carouselIndicators');
+    if (indicatorsContainer) {
+        indicatorsContainer.innerHTML = '';
+        indicatorsContainer.style.display = 'none'; // Hide the dots container
+    }
+    
+    // Hide previous/next buttons from the old carousel
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    if (prevBtn) prevBtn.style.display = 'none';
+    if (nextBtn) nextBtn.style.display = 'none';
+
+    // Clone the first set of slides and append them to the end
+    // This creates a seamless loop for continuous scrolling
+    const slidesArray = Array.from(slides);
+    slidesArray.forEach(slide => {
+        const clone = slide.cloneNode(true);
+        slideContainer.appendChild(clone);
+    });
+
+    // Make sure the container width is correct for all slides
+    const totalWidth = slideContainer.scrollWidth / 2; // We only need half since we cloned
+    const containerWidth = slideContainer.parentElement.clientWidth;
+
+    function autoScroll() {
+        if (isPaused) return;
+        
+        currentScrollIndex += 1; // Move 1 pixel
+
+        // Reset to start when we've scrolled past the original content
+        if (currentScrollIndex >= totalWidth) {
+            currentScrollIndex = 0;
+            // Jump back to start without animation for a seamless reset
+            slideContainer.style.transition = 'none';
+            slideContainer.style.transform = `translateX(0px)`;
+            
+            // Force a reflow to apply the immediate reset
+            void slideContainer.offsetWidth;
+            
+            // Re-enable smooth transition
+            slideContainer.style.transition = 'transform 0.5s ease-in-out';
+        }
+
+        slideContainer.style.transform = `translateX(-${currentScrollIndex}px)`;
+        requestAnimationFrame(autoScroll);
+    }
+
+    // Start the auto-scroll
+    requestAnimationFrame(autoScroll);
+
+    // Pause on hover
+    const carousel = document.querySelector('.carousel-container');
+    
+    carousel.addEventListener('mouseenter', () => {
+        isPaused = true;
+        savedScrollIndex = currentScrollIndex;
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+        if (isPaused) {
+            isPaused = false;
+            // Resume from where we left off
+            currentScrollIndex = savedScrollIndex;
+            requestAnimationFrame(autoScroll);
+        }
+    });
+
+    // Adjust scroll speed
+    const speedControl = document.createElement('div');
+    speedControl.innerHTML = `
+        <div style="text-align:center; margin-top:10px; font-size:0.9rem; color:#666;">
+            <span>Scroll Speed:</span>
+            <input type="range" id="speedSlider" min="10" max="80" value="${scrollSpeed}" 
+                   style="width:150px; margin:0 10px;">
+            <span id="speedValue">${scrollSpeed}</span>
+        </div>
+    `;
+    
+    if (indicatorsContainer) {
+        indicatorsContainer.parentNode.insertBefore(speedControl, indicatorsContainer.nextSibling);
+        
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        
+        speedSlider.addEventListener('input', function() {
+            speedValue.textContent = this.value;
+            // You can add logic here to dynamically change scroll speed if needed
+        });
+    }
+}
+
+// Initialize the scroller when the page loads
+document.addEventListener('DOMContentLoaded', initScroller);
+    </script>
+</body>
+</html>
